@@ -1,0 +1,25 @@
+name: Report a problem
+description: Something in Magtar did not work
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Reports are public.** Leave out your email address, passwords and anything else personal, in text and in screenshots."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Your phone and Android version
+      placeholder: "For example: the phone's name, Android 15"
+  - type: input
+    id: version
+    attributes:
+      label: Magtar version
+      description: Shown in Settings, under About Magtar.
+      placeholder: "1.0.0-beta.1"
