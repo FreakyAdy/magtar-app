@@ -3,292 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ced9c0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20fill%3D%22%23C9432D%22%20d%3D%22M11%207h30l-4%209H7z%22%2F%3E%3Cpath%20fill%3D%22%23335749%22%20d%3D%22M11%2019.5h30l-4%209H7z%22%2F%3E%3Cpath%20fill%3D%22%234B4038%22%20d%3D%22M11%2032h30l-4%209H7z%22%2F%3E%3C%2Fsvg%3E">
-<style>
-  /* Where the browser can, one page turns into the next. In the head, so it is read in time. */
-  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
-</style>
-<script>
-  // Before the first paint: the visitor's own light or dark and paper choice. See src/lib/prefs.ts.
-  (function (d) {
-    var theme, paper;
-    try {
-      theme = localStorage.getItem("magtar-site.theme");
-      paper = localStorage.getItem("magtar-site.paper");
-    } catch (e) {}
-    d.className = "js";
-    d.dataset.theme = theme === "light" || theme === "dark" ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    if (paper === "torn" || paper === "stamp") d.dataset.paper = paper;
-  })(document.documentElement);
-</script>
+<meta name="theme-color" content="#294234">
 <title>Magtar: say what you want watched</title>
-<meta name="description" content="Magtar is an Android app. Tell it what to watch (internships, papers, hackathons) and it builds a System that looks on a Schedule and lists what’s new, with links.">
-  <script type="module" crossorigin src="./assets/home-CZWL1LrQ.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/motion-jYv80Ufs.js">
-  <link rel="stylesheet" crossorigin href="./assets/motion-tyH8_xtN.css">
-  <link rel="stylesheet" crossorigin href="./assets/home-RG7Xcdad.css">
+<meta name="description" content="Magtar is an Android app that watches for internships, papers, hackathons and more, and lists what’s new, with links.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23C9432D' d='M11 7h30l-4 9H7z'/%3E%3Cpath fill='%23335749' d='M11 19.5h30l-4 9H7z'/%3E%3Cpath fill='%234B4038' d='M11 32h30l-4 9H7z'/%3E%3C/svg%3E">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<script>document.documentElement.classList.add("js")</script>
+  <script type="module" crossorigin src="./assets/index-D5XSC__k.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CVIjRLM2.css">
 </head>
-<body class="page-home">
-<a class="skip-link" href="#download" data-skip>Skip to Download</a>
+<body data-tone="dark">
+<a class="skip" href="#get">Skip to Download</a>
 
-<header class="sitebar">
-  <a class="brand" href="./" data-home><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="var(--mg-accent)" d="M11 7h30l-4 9H7z"/><path fill="var(--mg-logo-2)" d="M11 19.5h30l-4 9H7z"/><path fill="var(--mg-logo-3)" d="M11 32h30l-4 9H7z"/></svg><span class="wordmark">Magtar</span></a>
-  <nav class="sitebar-actions" aria-label="Site">
-    <a class="text-btn nav-skip" href="#download" data-skip><span>Skip<span class="long"> the story</span></span></a>
-    <a class="text-btn nav-help" href="./help/">Help</a>
-    <button class="icon-btn theme-btn" type="button" aria-label="Switch theme"><span class="icon to-dark" style="width:22px;height:22px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M480-120q-150 0-255-105T120-480q0-135 79.5-229T408-830q20-5 34-1t22 15q8 10 7.5 25t-8.5 35q-9 23-14 47t-5 49q0 90 63 153t153 63q25 0 48.5-4.5T754-461q22-8 38-7t26 9q10 8 13 23t-2 36q-27 121-121 200.5T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.5 16.5T660-384q-115 0-195.5-80.5T384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg></span><span class="icon to-light" style="width:22px;height:22px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M579-380.76q41-40.77 41-99Q620-538 579.24-579q-40.77-41-99-41Q422-620 381-579.24q-41 40.77-41 99Q340-422 380.76-381q40.77 41 99 41Q538-340 579-380.76ZM338.5-338.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM70-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32Q57.25-510 70-510h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H70Zm720 0q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H790ZM458.5-768.63Q450-777.25 450-790v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Zm0 720Q450-57.25 450-70v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63ZM240-678l-57-56q-9-9-8.63-21.6.37-12.61 8.53-21.5 8.89-8.9 21.5-8.9 12.6 0 21.6 9l56 57q8 9 8 21t-8 20.5q-8 8.5-20.5 8.5t-21.5-8Zm494 495-56-57q-8-9-8-21.38 0-12.37 8.5-20.62 8.5-9 20.5-9t21 9l57 56q9 9 8.63 21.6-.37 12.61-8.53 21.5-8.89 8.9-21.5 8.9-12.6 0-21.6-9Zm-56-495q-9-9-9-21t9-21l56-57q9-9 21.6-8.63 12.61.37 21.5 8.53 8.9 8.89 8.9 21.5 0 12.6-9 21.6l-57 56q-8 8-20.36 8-12.37 0-21.64-8ZM182.9-182.9q-8.9-8.89-8.9-21.5 0-12.6 9-21.6l57-56q8.8-9 20.9-9 12.1 0 20.71 9 9.39 9 9.39 21t-9 21l-56 57q-9 9-21.6 8.63-12.61-.37-21.5-8.53ZM480-480Z"/></svg></span></button>
-    <span class="bar-get">
-      <a class="pill-btn accent small" href="https://github.com/FreakyAdy/magtar-app/releases/latest/download/Magtar-beta.apk" data-get data-file><span data-label>Download</span></a>
-      <small class="beta">Beta testing</small>
-    </span>
+<canvas id="film" aria-hidden="true"></canvas>
+<div id="tear" aria-hidden="true"><i class="tear-top"></i><i class="tear-bottom"></i></div>
+
+<header class="bar">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#c9432d" d="M11 7h30l-4 9H7z"/><path fill="#5f9a82" d="M11 19.5h30l-4 9H7z"/><path fill="#b5a593" d="M11 32h30l-4 9H7z"/></svg>
+    <span>Magtar</span>
+  </a>
+  <nav class="rail" aria-label="Scenes">
+    <a href="#top"><span>Start</span></a>
+    <a href="#say"><span>Say it</span></a>
+    <a href="#look"><span>It looks</span></a>
+    <a href="#build"><span>Build</span></a>
+    <a href="#try"><span>Try it</span></a>
+    <a href="#night"><span>Night</span></a>
+    <a href="#morning"><span>Morning</span></a>
+    <a href="#get"><span>Download</span></a>
   </nav>
+  <a class="btn red small" href="#get">Download</a>
 </header>
-
-<nav class="marker" aria-label="Scenes">
-  <a href="#top" data-scene="top"><span>Opening</span></a>
-  <a href="#ask" data-scene="ask"><span>Ask</span></a>
-  <a href="#build" data-scene="build"><span>Build</span></a>
-  <a href="#night" data-scene="night"><span>Night</span></a>
-  <a href="#morning" data-scene="morning"><span>Morning</span></a>
-  <a href="#yours" data-scene="yours"><span>Make it yours</span></a>
-  <a href="#download" data-scene="download"><span>Download</span></a>
-</nav>
 
 <main id="top">
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="sky" aria-hidden="true"><span class="dye"></span></div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="reveal reveal-plum" data-depth="90"><span class="reveal-in"><span class="plant plant-plum"></span></span></div>
-    <span class="spot spot-hero"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span>
-  </div>
-  <div class="hero-copy">
-    <h1 id="hero-title" data-words>Say what you want <span class="mark">watched.<span class="brush" aria-hidden="true"><span class="brush-in"><svg class="brush-accent" viewBox="0 0 400 36" preserveAspectRatio="none"><path d="M2 23 L6 15.23 L18.4 11.58 L30.8 9.9 L43.2 8.83 L55.6 7.92 L68 7.42 L80.4 8.38 L92.8 8.33 L105.2 7 L117.6 6.77 L130 7.26 L142.4 7.27 L154.8 8.11 L167.2 8.34 L179.6 7.26 L192 6.85 L204.4 8.49 L216.8 7.13 L229.2 9.59 L241.6 9.63 L254 9.92 L266.4 9.28 L278.8 11.02 L291.2 11.43 L303.6 12.37 L316 13.82 L328.4 14.36 L340.8 15.27 L353.2 15.61 L365.6 17.5 L378 17.92 L378 21.01 L365.6 21.46 L353.2 20.71 L340.8 21.26 L328.4 21.94 L316 20.7 L303.6 21.31 L291.2 21.52 L278.8 20.61 L266.4 21.74 L254 21.29 L241.6 20.88 L229.2 21.45 L216.8 21.92 L204.4 23.27 L192 22.64 L179.6 22.11 L167.2 22.31 L154.8 23.79 L142.4 24.93 L130 23.42 L117.6 24.29 L105.2 24.76 L92.8 24.85 L80.4 26.38 L68 27.9 L55.6 27.37 L43.2 28.9 L30.8 28.72 L18.4 28.3 L6 26.41 Z M330 16 L398 13 L352 19 Z M342 23 L392 21 L345 26 Z M300 28 L370 27 L300 30 Z"/></svg></span></span></span></h1>
-    <p class="lead" data-rise>Internships, papers, hackathons: tell Magtar once. It builds a System that looks on a Schedule and lists what’s new, each with its link.</p>
-    <div class="hero-actions" data-rise>
-      <span class="get-line">
-        <a class="pill-btn accent big magnet" id="hero-get" href="https://github.com/FreakyAdy/magtar-app/releases/latest/download/Magtar-beta.apk" data-get data-file><span class="icon " style="width:22px;height:22px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg></span><span data-label>Download for Android</span></a>
+<section class="act hero" aria-labelledby="h-top">
+  <div class="copy">
+      <h1 id="h-top" class="sr-only">Magtar</h1>
+      <nav class="letters" aria-label="Magtar, letter by letter">
+        <a class="letter letter-m" style="--i:0" href="#say" data-say="M · You say what you want">
+          <svg viewBox="0 0 112 122" aria-hidden="true"><path d="M6 14 30 6 30 108 6 116Z" fill="#f3eedb" class="fold"/><path d="M30 6 55 52 55 84 30 40Z" fill="#d3cbae" class="fold"/><path d="M55 52 80 6 80 40 55 84Z" fill="#f3eedb" class="fold"/><path d="M80 6 104 14 104 116 80 108Z" fill="#d3cbae" class="fold"/><path class="ink-line" d="M12 34 24 30M12 46 24 42M12 58 20 55" stroke="#d2492f" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="sr-only">M: You say what you want</span>
+        </a>
+        <a class="letter letter-a" style="--i:1" href="#look" data-say="A · It keeps looking">
+          <svg viewBox="0 0 112 122" aria-hidden="true"><path fill="#93c2ad" d="M39 6H71L108 116H83L76 94H34L27 116H2ZM55 30 38 76H72Z" fill-rule="evenodd"/><circle cx="55" cy="61" r="12" fill="#f3eedb"/><g class="pupil"><circle cx="55" cy="61" r="6" fill="#16261d"/><circle cx="57" cy="59" r="1.8" fill="#f3eedb"/></g></svg><span class="sr-only">A: It keeps looking</span>
+        </a>
+        <a class="letter letter-g" style="--i:2" href="#build" data-say="G · It builds a System">
+          <svg viewBox="0 0 112 122" aria-hidden="true"><path class="block" style="--dx:1.9px;--dy:-5.7px" d="M99.7 29.3A54 54 0 0 0 39.3 9.6L46.7 32.5A30 30 0 0 1 80.3 43.4Z" fill="#d2492f"/><path class="block" style="--dx:-5.2px;--dy:-3.0px" d="M35.8 10.9A54 54 0 0 0 2.4 67.6L26.2 64.7A30 30 0 0 1 44.8 33.2Z" fill="#9e2f1b"/><path class="block" style="--dx:-3.8px;--dy:4.6px" d="M3.0 71.3A54 54 0 0 0 56.0 115.0L56.0 91.0A30 30 0 0 1 26.6 66.7Z" fill="#d2492f"/><path class="block" style="--dx:4.4px;--dy:4.1px" d="M59.8 114.9A54 54 0 0 0 110.0 61.0L86.0 61.0A30 30 0 0 1 58.1 90.9Z" fill="#9e2f1b"/><path class="block" style="--dx:7px;--dy:-4px" d="M56 57H110V72H56Z" fill="#d2492f"/></svg><span class="sr-only">G: It builds a System</span>
+        </a>
+        <a class="letter letter-t" style="--i:3" href="#night" data-say="T · It runs on a Schedule">
+          <svg viewBox="0 0 112 122" aria-hidden="true"><path d="M4 8 106 8 106 40 92 30 68 30 68 116 42 116 42 30 18 30 4 40Z" fill="#cfa877"/><circle cx="55" cy="58" r="22" fill="#f3eedb" stroke="#16261d" stroke-width="3"/><path d="M55 40V44M55 72V76M37 58H41M69 58H73" stroke="#16261d" stroke-width="2.5"/><path d="M55 58 66 66" stroke="#16261d" stroke-width="4" stroke-linecap="round"/><path class="hand" d="M55 58V43" stroke="#d2492f" stroke-width="3.5" stroke-linecap="round"/><circle cx="55" cy="58" r="3.5" fill="#16261d"/></svg><span class="sr-only">T: It runs on a Schedule</span>
+        </a>
+        <a class="letter letter-a2" style="--i:4" href="#morning" data-say="A · It tells you what’s new">
+          <svg viewBox="0 0 112 122" aria-hidden="true"><path fill="#f3eedb" d="M39 6H71L108 116H83L76 94H34L27 116H2ZM55 38 41 76H69Z" fill-rule="evenodd"/><path d="M22 66 14 63M24 52 18 46M88 66 96 63" class="ring" stroke="#f3eedb" stroke-width="3.5" stroke-linecap="round" fill="none"/><g class="badge"><circle cx="82" cy="24" r="21" fill="#d2492f" stroke="#16261d" stroke-width="3"/><text x="82" y="33" text-anchor="middle" font-size="27" font-weight="700" fill="#f3eedb" font-family="Shippori Mincho, serif">3</text></g></svg><span class="sr-only">A: It tells you what’s new</span>
+        </a>
+        <a class="letter letter-r" style="--i:5" href="#get" data-say="R · You get the app">
+          <svg viewBox="0 0 112 122" aria-hidden="true"><path fill="#93c2ad" d="M8 8H62C92 8 103 22 103 43C103 65 88 78 62 78H34V116H8ZM34 31V55H60C71 55 76 51 76 43C76 35 71 31 60 31Z" fill-rule="evenodd"/><g class="arrow"><path d="M54 76 90 106" stroke="#d2492f" stroke-width="17" fill="none"/><path d="M106 118H72L81 107 95 90 106 82Z" fill="#d2492f"/></g></svg><span class="sr-only">R: You get the app</span>
+        </a>
+      </nav>
+      <p class="letter-say" aria-hidden="true">Six letters, six steps. Tap one.</p>
+      <p class="lead" data-rise>Say what you want watched. Magtar keeps looking on your Android phone and lists what’s new.</p>
+      <p class="actions" data-rise>
+        <a class="btn red big" href="https://github.com/FreakyAdy/magtar-app/releases/latest/download/Magtar-beta.apk">Download for Android</a>
         <small class="beta">Beta testing</small>
-      </span>
-      <a class="text-btn" href="#download" data-skip>Skip the story</a>
+      </p>
+      <p class="ios" hidden>Magtar is for Android only. Open this page on an Android phone to download it.</p>
+      <p class="meta" data-rise>Free · about 171 MB · Android 8 or newer</p>
     </div>
-    <p class="meta" data-rise>Free · about 171 MB · Android 8 or newer</p>
-  </div>
-  <div class="hills" aria-hidden="true">
-    <span class="hill hill-far" data-depth="64"></span>
-    <span class="hill hill-mid" data-depth="30"></span>
-    <span class="hill hill-near"></span>
-  </div>
+    <img class="still" src="./stills/0.webp" width="900" height="900" loading="lazy" alt="Magtar’s three-slab logo on green paper, among example wishes and a phone.">
 </section>
 
-<section class="scene ask" id="ask" aria-labelledby="ask-title">
-  <span class="dye dye-left" data-dye aria-hidden="true"></span>
-  <div class="scene-inner">
-    <div class="scene-copy">
-      <h2 id="ask-title" data-words>Tell it <span class="mark">once.<span class="brush" aria-hidden="true"><span class="brush-in"><svg class="brush-accent" viewBox="0 0 400 36" preserveAspectRatio="none"><path d="M2 23 L6 15.23 L18.4 11.58 L30.8 9.9 L43.2 8.83 L55.6 7.92 L68 7.42 L80.4 8.38 L92.8 8.33 L105.2 7 L117.6 6.77 L130 7.26 L142.4 7.27 L154.8 8.11 L167.2 8.34 L179.6 7.26 L192 6.85 L204.4 8.49 L216.8 7.13 L229.2 9.59 L241.6 9.63 L254 9.92 L266.4 9.28 L278.8 11.02 L291.2 11.43 L303.6 12.37 L316 13.82 L328.4 14.36 L340.8 15.27 L353.2 15.61 L365.6 17.5 L378 17.92 L378 21.01 L365.6 21.46 L353.2 20.71 L340.8 21.26 L328.4 21.94 L316 20.7 L303.6 21.31 L291.2 21.52 L278.8 20.61 L266.4 21.74 L254 21.29 L241.6 20.88 L229.2 21.45 L216.8 21.92 L204.4 23.27 L192 22.64 L179.6 22.11 L167.2 22.31 L154.8 23.79 L142.4 24.93 L130 23.42 L117.6 24.29 L105.2 24.76 L92.8 24.85 L80.4 26.38 L68 27.9 L55.6 27.37 L43.2 28.9 L30.8 28.72 L18.4 28.3 L6 26.41 Z M330 16 L398 13 L352 19 Z M342 23 L392 21 L345 26 Z M300 28 L370 27 L300 30 Z"/></svg></span></span></span></h2>
-      <p class="lead">Write what you want watched, in your own words. Magtar asks a few Questions back, and you tap your answers.</p>
-    </div>
-    <div class="demo">
-      <p class="bubble demo-bubble">New remote design internships, each morning.</p>
-      <p class="demo-say">Happy to watch for that. <strong>Two quick questions</strong> first.</p>
-      <div class="card demo-questions">
-        <p class="demo-q" id="q-kind">Which kind of design? <small>Pick any</small></p>
-        <div class="options" role="group" aria-labelledby="q-kind">
-          <button type="button" class="option on" aria-pressed="true">Product</button>
-          <button type="button" class="option" aria-pressed="false">Graphic</button>
-          <button type="button" class="option" aria-pressed="false">Motion</button>
-        </div>
-        <p class="demo-q" id="q-when">When should I look?</p>
-        <div class="options" role="group" aria-labelledby="q-when" data-one>
-          <button type="button" class="option on" aria-pressed="true">Every morning</button>
-          <button type="button" class="option" aria-pressed="false">Weekday mornings</button>
-        </div>
-      </div>
-      <div class="composer demo-composer" aria-hidden="true">
-        <span class="demo-input"><span class="demo-placeholder">Tell Magtar what to watch</span><span class="demo-typed">New remote design internships, each morning.</span></span>
-        <span class="demo-send"><span class="spot spot-send"><span class="stamp"><span class="icon send-glyph" style="width:100%;height:100%"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M450-686 223-459q-9 9-21 9t-21-9q-9-9-9-21t9-21l278-278q5-5 10-7t11-2q6 0 11 2t10 7l278 278q9 9 9 21t-9 21q-9 9-21 9t-21-9L510-686v496q0 13-8.5 21.5T480-160q-13 0-21.5-8.5T450-190v-496Z"/></svg></span></span></span></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="build" id="build" aria-labelledby="build-title">
-  <div class="build-stage">
-    <div class="reveal reveal-bamboo" data-wipe="left" aria-hidden="true"><span class="reveal-in"><span class="plant plant-bamboo"></span></span></div>
-    <div class="build-inner">
-      <div class="build-copy">
-        <h2 id="build-title" data-words>Watch it become a System.</h2>
-        <p class="lead">Tap Build system and the Steps appear one by one. You see what it will do before you save it.</p>
-        <div class="wish card" data-lift>
-          <small>Example wish</small>
-          <p>New remote design internships, each morning.</p>
-        </div>
-      </div>
-      <div class="system">
-        <div class="reveal reveal-bamboo behind" data-wipe="left" aria-hidden="true"><span class="reveal-in"><span class="plant plant-bamboo"></span></span></div>
-        <span class="system-sheet" aria-hidden="true"></span>
-        <span class="spot spot-stamp" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span>
-        <div class="system-head">
-          <span class="hexw running" aria-hidden="true"><span class="hex"><span class="icon " style="width:20px;height:20px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m393-165 279-335H492l36-286-253 366h154l-36 255Zm-33-195H217q-18 0-26.5-16t2.5-31l338-488q8-11 20-15t24 1q12 5 19 16t5 24l-39 309h176q19 0 27 17t-4 32L388-66q-8 10-20.5 13T344-55q-11-5-17.5-16T322-95l38-265Zm113-115Z"/></svg></span></span></span>
-          <span class="step-text"><strong>Design internships</strong><small>Example System · Running</small></span>
-        </div>
-        <ol class="steps">
-          <li data-step><span class="spot spot-step" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span><span class="step-card"><span class="step-icon"><span class="icon " style="width:20px;height:20px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M513-492v-171q0-13-8.5-21.5T483-693q-13 0-21.5 8.5T453-663v183q0 6 2 11t6 10l144 149q9 10 22.5 9.5T650-310q9-9 9-22t-9-22L513-492ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Zm0-400Zm0 340q140 0 240-100t100-240q0-140-100-240T480-820q-140 0-240 100T140-480q0 140 100 240t240 100Z"/></svg></span></span><span class="step-text"><strong>Schedule</strong><small>Once a day, in the morning</small></span></span></li>
-          <li data-step><span class="spot spot-step" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span><span class="link" aria-hidden="true"></span><span class="step-card"><span class="step-icon"><span class="icon " style="width:20px;height:20px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg></span></span><span class="step-text"><strong>Fetch</strong><small>Internship listings from the web</small></span></span></li>
-          <li data-step><span class="spot spot-step" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span><span class="link" aria-hidden="true"></span><span class="step-card"><span class="step-icon"><span class="icon " style="width:20px;height:20px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M440-160q-17 0-28.5-11.5T400-200v-240L161-745q-14-17-4-36t31-19h584q21 0 31 19t-4 36L560-440v240q0 17-11.5 28.5T520-160h-80Zm40-276 240-304H240l240 304Zm0 0Z"/></svg></span></span><span class="step-text"><strong>Filter</strong><small>Remote design roles only</small></span></span></li>
-          <li data-step><span class="spot spot-step" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span><span class="link" aria-hidden="true"></span><span class="step-card"><span class="step-icon"><span class="icon " style="width:20px;height:20px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M260-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h560q24 0 42 18t18 42v560q0 24-18 42t-42 18H260Zm0-60h560v-560H260v560ZM140-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h590q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q742.75-80 730-80H140Zm120-740v560-560Z"/></svg></span></span><span class="step-text"><strong>Dedupe</strong><small>Skip the ones you’ve seen</small></span></span></li>
-          <li data-step><span class="spot spot-step" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span><span class="link" aria-hidden="true"></span><span class="step-card"><span class="step-icon"><span class="icon " style="width:20px;height:20px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m480-240-196 84q-30 13-57-4.76-27-17.75-27-50.24v-574q0-24 18-42t42-18h440q24 0 42 18t18 42v574q0 32.49-27 50.24Q706-143 676-156l-196-84Zm0-64 220 93v-574H260v574l220-93Zm0-481H260h440-220Z"/></svg></span></span><span class="step-text"><strong>Save</strong><small>New Results go to the Feed</small></span></span></li>
-        </ol>
-        <p class="system-foot">The AI is there only while you build.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="night night-scene" id="night" aria-labelledby="night-title">
-  <div class="scene-inner">
-    <div class="scene-copy">
-      <h2 id="night-title" data-words>It runs on your <span class="mark">phone.<span class="brush" aria-hidden="true"><span class="brush-in"><svg class="brush-green" viewBox="0 0 400 36" preserveAspectRatio="none"><path d="M2 23 L6 14.73 L18.4 11.94 L30.8 10.11 L43.2 7.86 L55.6 8.75 L68 8.11 L80.4 7.67 L92.8 8.06 L105.2 6.65 L117.6 7.03 L130 7.4 L142.4 7.4 L154.8 7.01 L167.2 8.03 L179.6 7.02 L192 7.08 L204.4 8.54 L216.8 7.82 L229.2 9.3 L241.6 9.32 L254 10.55 L266.4 11.15 L278.8 10.67 L291.2 10.62 L303.6 12.37 L316 12.6 L328.4 14.53 L340.8 15.16 L353.2 15.55 L365.6 17.74 L378 17.41 L378 22.45 L365.6 22.15 L353.2 21.53 L340.8 22.83 L328.4 22.62 L316 21.54 L303.6 21.42 L291.2 20.62 L278.8 22.56 L266.4 20.66 L254 22.34 L241.6 21.38 L229.2 22.06 L216.8 22.71 L204.4 20.93 L192 23.39 L179.6 22.33 L167.2 22.32 L154.8 22.51 L142.4 23.57 L130 25.11 L117.6 24.99 L105.2 25.75 L92.8 26.57 L80.4 25.92 L68 26.08 L55.6 27.61 L43.2 28.01 L30.8 28.58 L18.4 27.07 L6 25.23 Z M330 16 L398 13 L352 19 Z M342 23 L392 21 L345 26 Z M300 28 L370 27 L300 30 Z"/></svg></span></span></span></h2>
-      <p class="lead">No computer or server of your own needed. Each Run happens on its Schedule, while you get on with your evening.</p>
-      <p class="night-note">Your phone has to be on and online, and Android can hold a Run back for a while.</p>
-    </div>
-  </div>
-  <div class="night-sky" aria-hidden="true">
-    <span class="spot spot-night"><span class="scene-sun"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span></span>
-  </div>
-  <div class="reveal reveal-pine night-pine" data-wipe="right" data-depth="50" aria-hidden="true"><span class="reveal-in"><span class="plant plant-pine"></span></span></div>
-  <div class="hills" aria-hidden="true">
-    <span class="hill hill-far" data-depth="40"></span>
-    <span class="hill hill-mid" data-depth="20"></span>
-    <span class="hill hill-near"></span>
-  </div>
-</section>
-
-<section class="scene morning" id="morning" aria-labelledby="morning-title">
-  <div class="horizon" aria-hidden="true">
-    <span class="dye dye-dawn" data-dye></span>
-    <span class="spot spot-sunrise"><span class="scene-sun"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span></span>
-    <div class="hills">
-      <span class="hill hill-mid" data-depth="16"></span>
-      <span class="hill hill-near"></span>
-    </div>
-  </div>
-  <div class="scene-inner">
-    <div class="scene-copy">
-      <h2 id="morning-title" data-words>Morning. Something <span class="mark">new.<span class="brush" aria-hidden="true"><span class="brush-in"><svg class="brush-accent" viewBox="0 0 400 36" preserveAspectRatio="none"><path d="M2 23 L6 15.23 L18.4 11.58 L30.8 9.9 L43.2 8.83 L55.6 7.92 L68 7.42 L80.4 8.38 L92.8 8.33 L105.2 7 L117.6 6.77 L130 7.26 L142.4 7.27 L154.8 8.11 L167.2 8.34 L179.6 7.26 L192 6.85 L204.4 8.49 L216.8 7.13 L229.2 9.59 L241.6 9.63 L254 9.92 L266.4 9.28 L278.8 11.02 L291.2 11.43 L303.6 12.37 L316 13.82 L328.4 14.36 L340.8 15.27 L353.2 15.61 L365.6 17.5 L378 17.92 L378 21.01 L365.6 21.46 L353.2 20.71 L340.8 21.26 L328.4 21.94 L316 20.7 L303.6 21.31 L291.2 21.52 L278.8 20.61 L266.4 21.74 L254 21.29 L241.6 20.88 L229.2 21.45 L216.8 21.92 L204.4 23.27 L192 22.64 L179.6 22.11 L167.2 22.31 L154.8 23.79 L142.4 24.93 L130 23.42 L117.6 24.29 L105.2 24.76 L92.8 24.85 L80.4 26.38 L68 27.9 L55.6 27.37 L43.2 28.9 L30.8 28.72 L18.4 28.3 L6 26.41 Z M330 16 L398 13 L352 19 Z M342 23 L392 21 L345 26 Z M300 28 L370 27 L300 30 Z"/></svg></span></span></span></h2>
-      <p class="lead">When a Run finds something new, you get a notification. The Results wait in the Feed, each with its link.</p>
-    </div>
-    <div class="feed">
-      <div class="card notice-card">
-        <span class="hexw running" aria-hidden="true"><span class="hex"><span class="icon " style="width:20px;height:20px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m393-165 279-335H492l36-286-253 366h154l-36 255Zm-33-195H217q-18 0-26.5-16t2.5-31l338-488q8-11 20-15t24 1q12 5 19 16t5 24l-39 309h176q19 0 27 17t-4 32L388-66q-8 10-20.5 13T344-55q-11-5-17.5-16T322-95l38-265Zm113-115Z"/></svg></span></span></span>
-        <span class="step-text"><strong>3 new Results</strong><small>Design internships</small></span>
-        <span class="spot spot-dot" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span>
-      </div>
-      <p class="group-label">Example Results</p>
-      <ul class="listings" data-list>
-        <li class="card listing" data-lift><span class="listing-text"><strong>Product design intern</strong><span>Example Studio</span><small>Remote · 3 months, paid</small></span><span class="icon " style="width:18px;height:18px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h249q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h600v-249q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249q0 24-18 42t-42 18H180Zm600-617L403-360q-9 9-21 8.5t-21-9.5q-9-9-9-21t9-21l377-377H549q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h261q12.75 0 21.38 8.62Q840-822.75 840-810v261q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-188Z"/></svg></span></li>
-        <li class="card listing" data-lift><span class="listing-text"><strong>Motion design intern</strong><span>Sample Labs</span><small>Remote · 6 months, paid</small></span><span class="icon " style="width:18px;height:18px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h249q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h600v-249q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249q0 24-18 42t-42 18H180Zm600-617L403-360q-9 9-21 8.5t-21-9.5q-9-9-9-21t9-21l377-377H549q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h261q12.75 0 21.38 8.62Q840-822.75 840-810v261q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-188Z"/></svg></span></li>
-        <li class="card listing" data-lift><span class="listing-text"><strong>UI design intern</strong><span>Demo Works</span><small>Remote · 3 months</small></span><span class="icon " style="width:18px;height:18px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h249q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h600v-249q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v249q0 24-18 42t-42 18H180Zm600-617L403-360q-9 9-21 8.5t-21-9.5q-9-9-9-21t9-21l377-377H549q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h261q12.75 0 21.38 8.62Q840-822.75 840-810v261q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-188Z"/></svg></span></li>
+<section class="act say" id="say" aria-labelledby="h-say">
+  <div class="copy">
+    <div class="paper dark">
+      <i class="tape" aria-hidden="true"></i>
+      <p class="chapter" data-rise><b>1</b> You ask</p>
+      <h2 id="h-say" data-cut data-accent="once" data-mark="seal" data-tone="sage" data-rise>Say it once.</h2>
+      <p class="lead" data-rise>Write it the way you’d tell a friend. Magtar asks a few Questions back, and you answer by tapping.</p>
+      <ul class="points" data-rise>
+        <li>No forms to fill in</li>
+        <li>No code to write</li>
+        <li>The Questions come together, in one go</li>
       </ul>
     </div>
   </div>
+  <img class="still" src="./stills/1.webp" width="900" height="900" loading="lazy" alt="An example wish for design internships, then two Questions with answers chosen.">
 </section>
 
-<section class="scene yours" id="yours" aria-labelledby="yours-title">
-  <span class="dye dye-right" data-dye aria-hidden="true"></span>
-  <div class="scene-inner">
-    <div class="scene-copy">
-      <h2 id="yours-title" data-words>Make it <span class="mark">yours.<span class="brush" aria-hidden="true"><span class="brush-in"><svg class="brush-green" viewBox="0 0 400 36" preserveAspectRatio="none"><path d="M2 23 L6 14.73 L18.4 11.94 L30.8 10.11 L43.2 7.86 L55.6 8.75 L68 8.11 L80.4 7.67 L92.8 8.06 L105.2 6.65 L117.6 7.03 L130 7.4 L142.4 7.4 L154.8 7.01 L167.2 8.03 L179.6 7.02 L192 7.08 L204.4 8.54 L216.8 7.82 L229.2 9.3 L241.6 9.32 L254 10.55 L266.4 11.15 L278.8 10.67 L291.2 10.62 L303.6 12.37 L316 12.6 L328.4 14.53 L340.8 15.16 L353.2 15.55 L365.6 17.74 L378 17.41 L378 22.45 L365.6 22.15 L353.2 21.53 L340.8 22.83 L328.4 22.62 L316 21.54 L303.6 21.42 L291.2 20.62 L278.8 22.56 L266.4 20.66 L254 22.34 L241.6 21.38 L229.2 22.06 L216.8 22.71 L204.4 20.93 L192 23.39 L179.6 22.33 L167.2 22.32 L154.8 22.51 L142.4 23.57 L130 25.11 L117.6 24.99 L105.2 25.75 L92.8 26.57 L80.4 25.92 L68 26.08 L55.6 27.61 L43.2 28.01 L30.8 28.58 L18.4 27.07 L6 25.23 Z M330 16 L398 13 L352 19 Z M342 23 L392 21 L345 26 Z M300 28 L370 27 L300 30 Z"/></svg></span></span></span></h2>
-      <p class="lead">Light or dark. Paper that is cut, torn or stamped.<span class="needs-js"> Try it: this whole page changes with you.</span></p>
-      <div class="card choices needs-js">
-        <span class="spot spot-yours" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span>
-        <p class="choice-label" id="choose-theme">Light or dark</p>
-        <div class="segmented" role="group" aria-labelledby="choose-theme">
-          <button type="button" data-set-theme="light">Light</button>
-          <button type="button" data-set-theme="dark">Dark</button>
-        </div>
-        <p class="choice-label" id="choose-paper">Paper</p>
-        <div class="segmented" role="group" aria-labelledby="choose-paper">
-          <button type="button" data-set-paper="cut">Cut</button>
-          <button type="button" data-set-paper="torn">Torn</button>
-          <button type="button" data-set-paper="stamp">Stamp</button>
-        </div>
-      </div>
+<section class="act look" id="look" aria-labelledby="h-look">
+  <div class="copy">
+    <div class="paper dark">
+      <i class="tape" aria-hidden="true"></i>
+      <p class="chapter" data-rise><b>2</b> What it watches</p>
+      <h2 id="h-look" data-cut data-accent="looking" data-mark="eyes" data-tone="sage" data-rise>It keeps looking.</h2>
+      <p class="lead" data-rise>It reads public pages and feeds. If one can’t be read, Magtar tells you and suggests another.</p>
+      <ul class="kinds" data-rise>
+        <li><strong>Internships</strong><span>Job boards, narrowed to the roles you asked for.</span></li>
+        <li><strong>Papers</strong><span>arXiv and the web, on your topic.</span></li>
+        <li><strong>Hackathons</strong><span>Events still open, with their links.</span></li>
+      </ul>
+      <p class="small" data-rise>It finds and links. It never applies, signs up or signs in for you.</p>
     </div>
-    <figure class="shot">
-      <img data-shot="chat" src="./assets/chat-cut-light-BctiNgas.webp" width="585" height="1266" loading="lazy" alt="Magtar’s chat on a phone: a wish for design internships, then two Questions with answers to tap.">
-      <figcaption>The real app, with example data.</figcaption>
-    </figure>
   </div>
+  <img class="still" src="./stills/2.webp" width="900" height="900" loading="lazy" alt="A paper briefcase with two example internship Results.">
 </section>
 
-<section class="get" id="download" aria-labelledby="get-title">
-  <div class="reveal reveal-pine get-pine" data-wipe="right" data-depth="40" aria-hidden="true"><span class="reveal-in"><span class="plant plant-pine"></span></span></div>
-  <h2 id="get-title" data-words>Take it with <span class="mark">you.<span class="brush" aria-hidden="true"><span class="brush-in"><svg class="brush-green" viewBox="0 0 400 36" preserveAspectRatio="none"><path d="M2 23 L6 14.73 L18.4 11.94 L30.8 10.11 L43.2 7.86 L55.6 8.75 L68 8.11 L80.4 7.67 L92.8 8.06 L105.2 6.65 L117.6 7.03 L130 7.4 L142.4 7.4 L154.8 7.01 L167.2 8.03 L179.6 7.02 L192 7.08 L204.4 8.54 L216.8 7.82 L229.2 9.3 L241.6 9.32 L254 10.55 L266.4 11.15 L278.8 10.67 L291.2 10.62 L303.6 12.37 L316 12.6 L328.4 14.53 L340.8 15.16 L353.2 15.55 L365.6 17.74 L378 17.41 L378 22.45 L365.6 22.15 L353.2 21.53 L340.8 22.83 L328.4 22.62 L316 21.54 L303.6 21.42 L291.2 20.62 L278.8 22.56 L266.4 20.66 L254 22.34 L241.6 21.38 L229.2 22.06 L216.8 22.71 L204.4 20.93 L192 23.39 L179.6 22.33 L167.2 22.32 L154.8 22.51 L142.4 23.57 L130 25.11 L117.6 24.99 L105.2 25.75 L92.8 26.57 L80.4 25.92 L68 26.08 L55.6 27.61 L43.2 28.01 L30.8 28.58 L18.4 27.07 L6 25.23 Z M330 16 L398 13 L352 19 Z M342 23 L392 21 L345 26 Z M300 28 L370 27 L300 30 Z"/></svg></span></span></span></h2>
-  <p class="lead">Magtar runs on your phone. No computer or server of your own needed.</p>
-  <div class="get-main">
-  <span class="get-line">
-    <a class="pill-btn accent huge magnet" id="get-btn" href="https://github.com/FreakyAdy/magtar-app/releases/latest/download/Magtar-beta.apk" data-get data-file><span class="icon " style="width:26px;height:26px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg></span><span data-label>Download for Android</span></a>
-    <small class="beta">Beta testing</small>
-  </span>
-  <span class="spot spot-android" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span></span>
-  <p class="android-only card">Magtar is for Android only. Open this page on an Android phone to download it.</p>
-</div>
-
-<ul class="facts">
-  <li>About 171 MB to download</li>
-  <li>About 545 MB once installed</li>
-  <li>Android 8 or newer</li>
-  <li>64-bit phones only</li>
-  <li>Ages 18 and over</li>
-</ul>
-
-<div class="qr card" data-lift>
-  <svg role="img" aria-label="QR code for the download page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#f8f5e8" d="M0 0h37v37H0z"/><path stroke="#1f2a21" d="M2 2.5h7m1 0h2m1 0h1m1 0h1m2 0h5m1 0h2m2 0h7M2 3.5h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h5m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m2 0h1m4 0h1m1 0h2m2 0h1m2 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m5 0h2m2 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m3 0h2m1 0h1m5 0h2m1 0h1m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h2m7 0h1m2 0h1m1 0h3M2 10.5h1m1 0h2m1 0h3m1 0h4m1 0h1m1 0h6m1 0h1m2 0h1m2 0h1m1 0h2M2 11.5h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m2 0h3m1 0h1m2 0h2m1 0h4M8 12.5h3m1 0h1m1 0h1m1 0h1m1 0h2m5 0h3m1 0h3m1 0h2M2 13.5h2m1 0h3m1 0h3m1 0h1m1 0h3m2 0h2m6 0h2m1 0h1M4 14.5h3m1 0h1m2 0h3m6 0h2m2 0h1m1 0h2m1 0h3M6 15.5h1m2 0h4m2 0h1m2 0h3m5 0h1m4 0h1m1 0h1M2 16.5h3m1 0h1m1 0h1m3 0h1m1 0h5m1 0h1m3 0h1m3 0h1m1 0h1m1 0h1M6 17.5h2m2 0h1m2 0h1m2 0h1m1 0h1m2 0h5m1 0h3m2 0h1M4 18.5h1m2 0h3m1 0h1m2 0h1m2 0h1m2 0h5m2 0h2m1 0h3M4 19.5h3m2 0h2m1 0h1m1 0h1m1 0h4m2 0h1m1 0h5m1 0h2m1 0h2M4 20.5h1m1 0h3m3 0h1m1 0h6m2 0h3m2 0h1m1 0h2m1 0h2M3 21.5h2m1 0h1m2 0h2m3 0h5m2 0h1m3 0h2m1 0h1m1 0h1m3 0h1M6 22.5h4m3 0h1m2 0h2m2 0h5m4 0h1m1 0h2M2 23.5h2m2 0h1m4 0h1m1 0h5m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h1M4 24.5h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m5 0h5m4 0h2M3 25.5h1m2 0h2m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1m2 0h5m1 0h2m1 0h1M2 26.5h1m2 0h1m2 0h2m1 0h1m3 0h1m1 0h1m1 0h2m3 0h1m1 0h5M10 27.5h1m1 0h4m1 0h3m1 0h1m1 0h4m3 0h2m1 0h1M2 28.5h7m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1M2 29.5h1m5 0h1m1 0h1m1 0h1m1 0h4m3 0h6m3 0h5M2 30.5h1m1 0h3m1 0h1m4 0h2m2 0h1m1 0h1m1 0h2m2 0h6m1 0h3M2 31.5h1m1 0h3m1 0h1m1 0h3m6 0h6m1 0h1m2 0h1m4 0h1M2 32.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h4m1 0h2M2 33.5h1m5 0h1m2 0h2m1 0h1m1 0h4m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1M2 34.5h7m1 0h4m3 0h4m2 0h3m2 0h1m1 0h3"/></svg>
-  <p><strong>On a computer?</strong> Scan this with your phone’s camera, or open <span class="addr">freakyady.github.io/magtar-app</span> on it.</p>
-</div>
-  <div class="install" id="install">
-  
-  <h3 class="install-title">Then, three steps</h3>
-  <p class="install-note">The words of Android’s warnings differ by phone and browser.</p>
-  <ol class="install-steps">
-    <li class="card" data-lift><span class="num" aria-hidden="true">1</span><span><strong>Open the file</strong>Tap Magtar-beta.apk in your notifications or in Downloads. If your browser says this kind of file can be harmful, choose to keep it.</span></li>
-    <li class="card" data-lift><span class="num" aria-hidden="true">2</span><span><strong>Allow this install</strong>Android asks if your browser may install apps. Allow it, go back and tap Install. If Play Protect says it doesn’t know the app, look under “More details” for “Install anyway”. Only do this for a file you got from here.</span></li>
-    <li class="card" data-lift><span class="num" aria-hidden="true">3</span><span><strong>Open Magtar and make an account</strong>When it asks, allow notifications and running in the background, or Runs can be late.</span></li>
-  </ol>
-</div>
-  <h3 class="limits-title">Good to know first</h3>
-  <ul class="limits" data-list>
-  <li class="card" data-lift><strong>It finds and links</strong>You get what it found, with the link. It never applies or signs up for you, and it can’t read pages behind a sign-in.</li>
-  <li class="card" data-lift><strong>Runs can be late</strong>Phones pause background work, and nothing runs while yours is off.</li>
-  <li class="card" data-lift><strong>Saved on your phone</strong>Your Chats, Systems and Results are stored only there, so deleting the app deletes them.</li>
-  <li class="card" data-lift><strong>What leaves your phone</strong>What you type in Chat goes to the AI model you pick, web searches go to Exa, and your sign-in email goes to Google’s Firebase. Exa and some models may learn from what you send.</li>
-  <li class="card" data-lift><strong>The free AI has a limit</strong>People on the same network can share it. The Chat may pause for a while. Saved Systems keep running.</li>
-  <li class="card" data-lift><strong>It is a beta</strong>Some things may not work yet. So far it has been tried on one phone, with Android 16.</li>
-</ul>
-  <p class="more"><a class="text-btn" href="./help/">More questions? Read Help</a> <a class="text-btn" href="./download/#new-title">What’s new</a></p>
+<section class="act build" id="build" aria-labelledby="h-build">
+  <div class="copy">
+    <div class="paper dark">
+      <i class="tape" aria-hidden="true"></i>
+      <p class="chapter" data-rise><b>3</b> It builds</p>
+      <h2 id="h-build" data-cut data-accent="system" data-mark="blocks" data-tone="red" data-rise>Watch it become a System.</h2>
+      <p class="lead" data-rise>Tap Build system and the Steps appear one by one. Check them, make a Test run, then save.</p>
+      <ol class="steps" data-rise>
+        <li><strong>Schedule</strong><span>When it runs on its own.</span></li>
+        <li><strong>Fetch</strong><span>Reads the Sources you agreed on.</span></li>
+        <li><strong>Filter</strong><span>Keeps only what matches.</span></li>
+        <li><strong>Dedupe</strong><span>You never see the same one twice.</span></li>
+        <li><strong>Save</strong><span>New Results go to the Feed.</span></li>
+      </ol>
+      <p class="small" data-rise>The AI is there only while you build. Scheduled Runs don’t use it.</p>
+    </div>
+  </div>
+  <img class="still" src="./stills/3.webp" width="900" height="900" loading="lazy" alt="Five Step cards, Schedule, Fetch, Filter, Dedupe and Save, between the slabs of the logo.">
 </section>
+
+<section class="act try" id="try" aria-labelledby="h-try">
+  <div class="copy">
+    <div class="paper dark">
+      <i class="tape" aria-hidden="true"></i>
+      <p class="chapter" data-rise><b>4</b> Your turn</p>
+      <h2 id="h-try" data-cut data-accent="own" data-mark="caret" data-tone="wood" data-rise>Try your own.</h2>
+      <p class="lead" data-rise>Write a wish and see it in your own words. It stays on this page: nothing is sent anywhere.</p>
+      <form class="wish" data-rise>
+        <label for="wish">What should Magtar watch for?</label>
+        <span class="wish-row">
+          <input id="wish" name="wish" maxlength="110" autocomplete="off" placeholder="I want to know when…">
+          <button class="btn red" type="submit">Put it on paper</button>
+        </span>
+      </form>
+      <p class="examples" data-rise>
+        <button type="button">Free design courses that open this month</button>
+        <button type="button">New papers on sleep and memory</button>
+        <button type="button">Remote part-time writing jobs</button>
+      </p>
+      <p class="said" role="status" hidden></p>
+    </div>
+  </div>
+  <img class="still" src="./stills/4.webp" width="900" height="900" loading="lazy" alt="A blank paper slip waiting for your wish.">
+</section>
+
+<section class="act night" id="night" aria-labelledby="h-night">
+  <div class="copy">
+    <div class="paper dark">
+      <i class="tape" aria-hidden="true"></i>
+      <p class="chapter" data-rise><b>5</b> While you’re away</p>
+      <h2 id="h-night" data-cut data-accent="phone" data-mark="clock" data-tone="sage" data-rise>It runs on your phone.</h2>
+      <p class="lead" data-rise>No computer or server of your own. Android wakes Magtar for each Run, and the Results stay on the phone.</p>
+      <ul class="points" data-rise>
+        <li>Your phone has to be on and online</li>
+        <li>Android can hold a Run back for a while</li>
+        <li>What you type goes to the AI model you pick</li>
+      </ul>
+    </div>
+  </div>
+  <img class="still" src="./stills/5.webp" width="900" height="900" loading="lazy" alt="Night over paper roofs, with a phone showing the steps of a Run.">
+</section>
+
+<section class="act morning" id="morning" aria-labelledby="h-morning">
+  <div class="copy">
+    <div class="paper">
+      <i class="tape" aria-hidden="true"></i>
+      <p class="chapter" data-rise><b>6</b> You get told</p>
+      <h2 id="h-morning" data-cut data-accent="new" data-mark="badge" data-tone="red" data-rise>Something new, waiting.</h2>
+      <p class="lead" data-rise>A notification when a Run finds something. The Results wait in the Feed, day by day, each with its link.</p>
+      <p class="small" data-rise>Then four pictures of the real app, with example data: Chat, Build, Feed and Systems.</p>
+    </div>
+  </div>
+  <img class="still" src="./stills/6.webp" width="900" height="900" loading="lazy" alt="A notification for three new Results and the Results listed below it.">
+</section>
+
+<section class="act get" id="get" aria-labelledby="h-get">
+  <span id="download"></span>
+  <div class="copy">
+    <div class="sheet">
+      <p class="chapter"><b>7</b> Yours</p>
+      <h2 id="h-get" data-cut data-accent="you" data-mark="arrow" data-tone="red">Take it with you.</h2>
+      <p class="actions">
+        <a class="btn red big" href="https://github.com/FreakyAdy/magtar-app/releases/latest/download/Magtar-beta.apk">Download for Android</a>
+        <small class="beta">Beta testing</small>
+      </p>
+      <p class="ios" hidden>Magtar is for Android only. Open this page on an Android phone to download it.</p>
+      <ul class="facts">
+        <li>171 MB download</li>
+        <li>545 MB installed</li>
+        <li>Android 8+</li>
+        <li>64-bit phones</li>
+        <li>Ages 18+</li>
+      </ul>
+      <p class="small">Version 1.0.0-beta.1. On a computer? Open <a href="https://freakyady.github.io/magtar-app/download/">the download page</a> for a code to scan.</p>
+    </div>
+
+    <div class="sheet">
+      <h3 data-cut data-accent="three" data-tone="red">Then, three steps</h3>
+      <ol class="install">
+        <li><strong>Open the file.</strong> Tap it in your notifications or Downloads. If your browser says this kind of file can be harmful, choose to keep it.</li>
+        <li><strong>Allow this install.</strong> Allow your browser to install apps, go back and tap Install. If Play Protect doesn’t know the app, look under “More details”. Only do this for a file you got from here.</li>
+        <li><strong>Make an account.</strong> When Magtar asks, allow notifications and running in the background, or Runs can be late.</li>
+      </ol>
+    </div>
+
+    <div class="sheet">
+      <h3 data-cut data-accent="know" data-tone="sage">Good to know first</h3>
+      <ul class="limits">
+        <li><strong>It finds and links.</strong> It never applies for you, and can’t read pages behind a sign-in.</li>
+        <li><strong>Saved on your phone.</strong> Deleting the app deletes your Chats, Systems and Results.</li>
+        <li><strong>What leaves your phone.</strong> Chat goes to the AI model you pick, web searches to Exa, your sign-in email to Google’s Firebase. Exa and some models may learn from what you send.</li>
+        <li><strong>The free AI has a limit.</strong> People on the same network can share it, so Chat may pause.</li>
+        <li><strong>It is a beta.</strong> So far it has been tried on one phone, with Android 16.</li>
+      </ul>
+      <p class="links">
+        <a href="https://freakyady.github.io/magtar-app/help/">Help</a>
+        <a href="https://freakyady.github.io/magtar-app/help/#privacy">Privacy</a>
+        <a href="https://github.com/FreakyAdy/magtar-app/issues/new/choose" rel="noreferrer">Report a problem</a>
+        <a href="https://github.com/FreakyAdy/magtar-app/releases/latest/download/Magtar-source-of-GPL-parts.zip" rel="noreferrer">Source of the GPL parts</a>
+        <a href="https://freakyady.github.io/magtar-app/help/#licences">Licences</a>
+      </p>
+      <p class="small">Paintings: Cleveland Museum of Art, public domain (CC0).</p>
+    </div>
+  </div>
+  <img class="still" src="./stills/7.webp" width="900" height="900" loading="lazy" alt="The logo stamped above a ticket for Magtar on Android.">
+</section>
+
 </main>
 
-<footer class="foot">
-  <nav aria-label="More">
-    <a href="./download/">Download</a>
-    <a href="./help/">Help</a>
-    <a href="./help/#privacy">Privacy</a>
-    <a href="https://github.com/FreakyAdy/magtar-app/issues/new/choose" rel="noreferrer">Report a problem</a>
-    <a href="./help/#licences">Licences and source code</a>
-  </nav>
-  <p>Magtar is in beta, for people aged 18 and over.</p>
-  <p>Paintings: Cleveland Museum of Art, public domain (CC0).</p>
-</footer>
-<div class="bar-bottom">
-  <a class="pill-btn accent" href="https://github.com/FreakyAdy/magtar-app/releases/latest/download/Magtar-beta.apk" data-get data-file><span class="icon " style="width:20px;height:20px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg></span><span data-label>Download for Android</span></a>
-  <small class="beta">Beta testing</small>
-</div>
-
-<div class="seal" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M11 7h30l-4 9H7z M11 19.5h30l-4 9H7z M11 32h30l-4 9H7z"/></svg></span><span class="seal-arrow"><span class="icon " style="width:64px;height:64px"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M450-686 223-459q-9 9-21 9t-21-9q-9-9-9-21t9-21l278-278q5-5 10-7t11-2q6 0 11 2t10 7l278 278q9 9 9 21t-9 21q-9 9-21 9t-21-9L510-686v496q0 13-8.5 21.5T480-160q-13 0-21.5-8.5T450-190v-496Z"/></svg></span></span><span class="ring"></span></div>
-
+<aside class="endget" id="endget" aria-label="Download Magtar">
+  <a class="btn red" href="https://github.com/FreakyAdy/magtar-app/releases/latest/download/Magtar-beta.apk">Download for Android</a>
+</aside>
 </body>
 </html>
